@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nexus | Factory operations</title><link rel="stylesheet" href="~/css/site.css" /></head>
+<body><header class="topbar"><a class="brand" asp-controller="Home" asp-action="Index"><span class="brandmark">N</span>NEXUS <small>MANUFACTURING</small></a><nav><a asp-controller="Home" asp-action="Index">Operations</a><span class="live"><i></i> SYSTEM LIVE</span>
+@if (User.Identity?.IsAuthenticated == true) { <span class="user">@User.Identity.Name · @User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</span><form asp-controller="Account" asp-action="Logout" method="post"><button class="navbutton">Sign out</button></form> } else { <a asp-controller="Account" asp-action="Login">Sign in</a> }</nav></header>
+<main>@if (TempData["Message"] is string message) { <div class="notice">@message</div> } @RenderBody()</main><footer> NEXUS MANUFACTURING <span>REAL-TIME QUALITY &amp; LINE INTELLIGENCE</span></footer>@await RenderSectionAsync("Scripts", required: false)</body></html>

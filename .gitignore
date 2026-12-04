@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+*.db
+*.db-shm
+*.db-wal
+local.settings.json
+artifacts/
+src/Nexus.Web/wwwroot/uploads/
+*.user
+*.suo
+.DS_Store
